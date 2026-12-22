@@ -1,0 +1,6 @@
+{
+  "name": "OpenPath Pay",
+  "description": "Layanan pembayaran top-up saldo QRIS untuk OpenPath (New API) menggunakan Kasera Pay Sandbox dengan verifikasi webhook HMAC-SHA256 dan isolasi token admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,31 @@
+# Konfigurasi Caddy untuk OpenPath & OpenPath Pay di VPS yang sama
+# - Port 3000 (New API) tidak dibuka ke publik (bind 127.0.0.1:3000)
+# - Endpoint admin /api/user/* diblokir dari akses publik
+# - Subdomain pay.openpath.web.id diproxy ke service pembayaran (127.0.0.1:3001)
+
+api.openpath.web.id {
+    @blocked_admin path /api/user /api/user/*
+    handle @blocked_admin {
+        respond "Forbidden" 403
+    }
+
+    reverse_proxy 127.0.0.1:3000
+}
+
+pay.openpath.web.id {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:3001 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

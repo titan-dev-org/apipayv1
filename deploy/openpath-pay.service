@@ -1,0 +1,28 @@
+[Unit]
+Description=OpenPath Pay (Kasera Pay Top-Up Service)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=openpath-pay
+Group=openpath-pay
+WorkingDirectory=/opt/openpath-pay
+EnvironmentFile=/etc/openpath-pay/env
+ExecStart=/usr/bin/node /opt/openpath-pay/node_modules/.bin/tsx /opt/openpath-pay/server.ts
+Restart=on-failure
+RestartSec=5
+
+# Hardening dasar systemd
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/openpath-pay
+
+# Batasi logging stdout/stderr agar bebas secret
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=openpath-pay
+
+[Install]
+WantedBy=multi-user.target
